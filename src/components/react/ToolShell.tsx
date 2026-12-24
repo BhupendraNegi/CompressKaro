@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { CircleCheck, FileUp } from 'lucide-react';
 import type { OptionValues, ToolConfig, ToolOutput } from '../../tools/types';
 import { runTool } from '../../lib/workers/client';
 import { friendlyError } from '../../lib/errors';
@@ -117,9 +118,6 @@ export function ToolShell({ config, tools }: Props) {
   // Options sit beside the file, unless there are none or they include long-form text.
   const beside = files.length > 0 && config.options.length > 0 && !config.options.some((o) => o.type === 'textarea');
 
-  const primary = 'cursor-pointer rounded-press border-none bg-accent font-bold text-accent-ink hover:underline hover:underline-offset-4';
-  const secondary = 'h-14 cursor-pointer rounded-press border-2 border-ink bg-transparent px-6 text-lg font-semibold text-ink hover:bg-ink hover:text-bg';
-  const sheet = 'rounded-sheet border border-line bg-surface';
   const focusHeading = (el: HTMLElement | null) => el?.focus();
 
   return (
@@ -137,7 +135,7 @@ export function ToolShell({ config, tools }: Props) {
       />
 
       {notice && (
-        <p role="status" className="mt-0 mb-3 rounded-sheet border border-ink bg-alert px-4 py-3 text-ink">
+        <p role="status" className="mb-3 rounded-control border border-alert-line bg-alert px-4 py-3">
           {notice}
         </p>
       )}
@@ -159,18 +157,16 @@ export function ToolShell({ config, tools }: Props) {
             setDragOver(false);
             addFiles(Array.from(e.dataTransfer.files ?? []));
           }}
-          className={`flex min-h-[320px] cursor-pointer flex-col items-center justify-center rounded-sheet border-2 border-dashed px-6 py-12 text-center ${
-            dragOver ? 'border-accent bg-accent-soft' : 'border-ink bg-surface'
-          }`}
+          data-over={dragOver}
+          className="dropzone flex min-h-[300px] cursor-pointer flex-col items-center justify-center px-6 py-10 text-center"
         >
-          <p className="m-0 text-[clamp(30px,5vw,46px)] leading-none font-extrabold transition-[font-stretch] duration-300" style={{ fontStretch: dragOver ? '75%' : '110%' }}>
-            {config.multi ? copy.dropTitleMulti : copy.dropTitleSingle}
-          </p>
-          <p className="mt-3 mb-0 text-lg text-mute">
+          <FileUp size={36} strokeWidth={1.6} className="mb-4 text-accent" aria-hidden="true" />
+          <p className="t-h2">{config.multi ? copy.dropTitleMulti : copy.dropTitleSingle}</p>
+          <p className="mt-1 text-mute">
             Takes {acceptHint(config.accept)}
             {config.multi && `, up to ${config.maxFiles ?? 25} at once`}
           </p>
-          <span className={`mt-7 inline-flex h-14 items-center px-8 text-lg ${primary}`}>{config.multi ? copy.browse : copy.browseSingle}</span>
+          <span className="btn btn-primary mt-6">{config.multi ? copy.browse : copy.browseSingle}</span>
           {config.optionalFile && (
             <button
               type="button"
@@ -178,7 +174,7 @@ export function ToolShell({ config, tools }: Props) {
                 e.stopPropagation();
                 setPhase('ready');
               }}
-              className="mt-5 cursor-pointer border-none bg-transparent p-1 font-semibold text-accent underline underline-offset-4"
+              className="btn-link mt-4"
             >
               {copy.skipFile}
             </button>
@@ -202,7 +198,7 @@ export function ToolShell({ config, tools }: Props) {
                 onAddMore={openPicker}
               />
               {Panel && (
-                <Suspense fallback={<p className={`m-0 p-5 text-mute ${sheet}`}>Loading previews…</p>}>
+                <Suspense fallback={<p className="card p-5 text-mute">Loading previews…</p>}>
                   <Panel.component
                     file={files[0]}
                     values={values}
@@ -219,7 +215,7 @@ export function ToolShell({ config, tools }: Props) {
               <OptionsPanel options={config.options} values={values} onChange={(k, v) => setValues({ ...values, [k]: v })} />
             )}
             <div className="sticky bottom-0 z-10 -mx-5 bg-bg px-5 py-3 lg:static lg:m-0 lg:bg-transparent lg:p-0">
-              <button type="button" onClick={start} className={`h-16 w-full text-[22px] ${primary}`}>
+              <button type="button" onClick={start} className={`btn btn-primary w-full ${beside ? '' : 'lg:mx-auto lg:flex lg:w-[320px]'}`}>
                 {config.verb} {copy.actionSuffix}
               </button>
             </div>
@@ -228,69 +224,69 @@ export function ToolShell({ config, tools }: Props) {
       )}
 
       {phase === 'processing' && (
-        <div className={`flex min-h-[320px] flex-col justify-center px-6 py-12 md:px-12 ${sheet}`} aria-live="polite">
-          {/* The words squeeze as the work gets done: 125% wide at the start, 75% at the end. */}
-          <p className="m-0 text-[clamp(40px,8.5vw,96px)] leading-none font-extrabold whitespace-nowrap transition-[font-stretch] duration-300" style={{ fontStretch: `${125 - progress / 2}%` }}>
-            {copy.processing}
-          </p>
-          <div className="mt-7 h-4 overflow-hidden rounded-sheet bg-surface2">
-            <div
-              role="progressbar"
-              aria-label="Progress"
-              aria-valuenow={progress}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              className="h-full bg-accent transition-[width] duration-300"
-              style={{ width: `${progress}%` }}
-            />
+        <div className="card flex min-h-[300px] flex-col justify-center px-6 py-10" aria-live="polite">
+          <div className="mx-auto w-full max-w-[520px]">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="t-h2">{copy.processing}</p>
+              <span className="font-semibold tabular-nums">{progress}%</span>
+            </div>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface2">
+              <div
+                role="progressbar"
+                aria-label="Progress"
+                aria-valuenow={progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-full bg-accent transition-[width] duration-300"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <p className="mt-4 text-mute">{copy.processingNote}</p>
           </div>
-          <p className="mt-3 mb-0 flex justify-between gap-4">
-            <span className="text-mute">{copy.processingNote}</span>
-            <span className="font-bold tabular-nums">{progress}%</span>
-          </p>
         </div>
       )}
 
       {phase === 'done' && (
-        <div className={`grid gap-x-12 gap-y-10 px-6 py-9 md:px-10 lg:grid-cols-[minmax(0,1fr)_360px] ${sheet}`}>
+        <div className="card grid gap-x-12 gap-y-10 p-5 md:p-8 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="min-w-0">
-            <h2 ref={focusHeading} tabIndex={-1} className="m-0 text-[clamp(38px,6vw,64px)] leading-[0.95] font-extrabold outline-none">
+            <h2 ref={focusHeading} tabIndex={-1} className="t-h2 flex items-center gap-2.5 outline-none">
+              {!notSmaller && <CircleCheck size={26} strokeWidth={2} className="flex-none text-success" aria-hidden="true" />}
               {notSmaller ? copy.notSmaller : copy.done}
             </h2>
-            <p className="mt-2 mb-0 text-lg text-mute">
+            <p className="mt-1 text-mute">
               {notSmaller ? copy.notSmallerNote : outputs.length > 1 ? copy.doneNoteMulti(outputs.length) : copy.doneNoteSingle}
             </p>
 
             {compresses && shrunk && <ShrinkBars before={inputBytes} after={outputBytes} />}
 
-            <ul className="m-0 mt-6 flex list-none flex-col border-t border-line p-0">
+            <ul className="mt-6 divide-y divide-line border-y border-line">
               {outputs.map((o) => (
-                <li key={o.name} className="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+                <li key={o.name} className="flex items-baseline justify-between gap-4 py-3">
                   <span className="min-w-0 font-semibold break-words">{o.name}</span>
                   <span className="flex-none text-mute">{formatSize(o.blob.size)}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={() => outputs.forEach(download)} className={`max-sm:w-full ${notSmaller ? secondary : `h-14 px-9 text-lg ${primary}`}`}>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={() => outputs.forEach(download)} className={`btn max-sm:w-full ${notSmaller ? 'btn-secondary' : 'btn-primary'}`}>
                 {notSmaller ? copy.downloadAnyway : outputs.length > 1 ? copy.downloadAll : copy.download}
               </button>
               {config.options.length > 0 && (
-                <button type="button" onClick={() => setPhase('ready')} className={`whitespace-nowrap max-sm:flex-1 max-sm:px-1 ${secondary}`}>
+                <button type="button" onClick={() => setPhase('ready')} className="btn btn-secondary max-sm:flex-1 max-sm:px-1">
                   {copy.changeSettings}
                 </button>
               )}
-              <button type="button" onClick={reset} className={`whitespace-nowrap max-sm:flex-1 max-sm:px-1 ${secondary}`}>
+              <button type="button" onClick={reset} className="btn btn-secondary max-sm:flex-1 max-sm:px-1">
                 {copy.startOver}
               </button>
             </div>
-            <p className="mt-5 mb-0 text-mute">{copy.privacyFootnote}</p>
+            <p className="mt-5 text-sm text-mute">{copy.privacyFootnote}</p>
           </div>
 
           {!notSmaller && nextTools.length > 0 && (
             <div>
-              <h3 className="mt-0 mb-3 text-[22px] leading-tight font-bold">{copy.nextTitle}</h3>
+              <h3 className="t-h3 mb-3">{copy.nextTitle}</h3>
               <ToolChoices tools={nextTools} files={outputFiles} />
             </div>
           )}
@@ -298,16 +294,16 @@ export function ToolShell({ config, tools }: Props) {
       )}
 
       {phase === 'error' && (
-        <div className={`px-6 py-10 md:px-10 ${sheet}`} role="alert">
-          <h2 ref={focusHeading} tabIndex={-1} className="m-0 text-[clamp(32px,5vw,48px)] leading-none font-extrabold outline-none">
+        <div className="card p-5 md:p-8" role="alert">
+          <h2 ref={focusHeading} tabIndex={-1} className="t-h2 outline-none">
             {copy.errorTitle}
           </h2>
-          <p className="mt-3 mb-0 max-w-[60ch] text-lg">{error}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <button type="button" onClick={() => setPhase('ready')} className={`h-14 px-9 text-lg ${primary}`}>
+          <p className="mt-2 max-w-[60ch]">{error}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <button type="button" onClick={() => setPhase('ready')} className="btn btn-primary">
               {copy.tryAgain}
             </button>
-            <button type="button" onClick={reset} className={secondary}>
+            <button type="button" onClick={reset} className="btn btn-secondary">
               {copy.startOver}
             </button>
           </div>

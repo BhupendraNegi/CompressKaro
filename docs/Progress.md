@@ -305,7 +305,8 @@ Verify gate:
 
 ## Redesign (2026-12-24)
 
-- New visual identity: see [Design-System.md](Design-System.md).
+- New visual identity, then toned down the same day to a plain, professional look (one typeface,
+  white/grey and one blue, shared component classes): see [Design-System.md](Design-System.md).
 - Start from a file on the homepage; results can be passed straight to another tool.
 - Compress tools say so when the result isn't smaller. "Try again" and "Change settings" keep files.
 - Removed the ad placeholder and the "zero tracking" claim (the site uses GA4).

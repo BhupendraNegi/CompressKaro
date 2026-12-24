@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { footerColumns, homeSections, tools } from './registry';
+import { footerColumns, homeGroups, tools } from './registry';
 
 describe('tool registry', () => {
   it('has 30 tools with unique slugs', () => {
@@ -8,7 +8,7 @@ describe('tool registry', () => {
   });
 
   it('lists every tool exactly once on the homepage', () => {
-    const gridSlugs = homeSections.flatMap((s) => s.groups.flatMap((g) => g.tools.map((t) => t.slug)));
+    const gridSlugs = homeGroups.flatMap((g) => g.tools.map((t) => t.slug));
     expect(gridSlugs.sort()).toEqual(tools.map((t) => t.slug).sort());
   });
 

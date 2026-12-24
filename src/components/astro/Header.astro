@@ -1,22 +1,35 @@
 ---
 import { Moon, Sun } from 'lucide-react';
 import { base } from '../../lib/paths';
+import { toolBySlug } from '../../tools/registry';
 import Wordmark from './Wordmark.astro';
+
+const navTools = ['compress-pdf', 'merge-pdf', 'compress-image', 'sign-pdf'].map((slug) => toolBySlug(slug)!);
+const navLink = 'flex h-11 items-center rounded-control px-3 font-medium whitespace-nowrap hover:bg-surface2';
 ---
 
-<header class="on-board bg-board text-board-ink">
-  <div class="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-5 md:px-8">
-    <a href={base} aria-label="CompressKaro home" class="text-inherit no-underline"><Wordmark /></a>
-    <div class="flex items-center gap-2">
-      <a href={`${base}#tools`} class="rounded-press px-3 py-2 text-[17px] font-semibold text-inherit no-underline hover:underline hover:underline-offset-4">All tools</a>
+<header class="border-b border-line bg-surface">
+  <div class="wrap flex h-16 items-center justify-between gap-3">
+    <a href={base} aria-label="CompressKaro home" class="flex"><Wordmark /></a>
+    <div class="flex items-center gap-1">
+      <nav aria-label="Main" class="flex items-center">
+        {
+          navTools.map((t) => (
+            <a href={`${base}${t.slug}/`} class:list={[navLink, 'max-lg:hidden']}>
+              {t.name}
+            </a>
+          ))
+        }
+        <a href={`${base}#tools`} class:list={[navLink]}>All tools</a>
+      </nav>
       <button
         id="theme-toggle"
         type="button"
-        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-press border-none bg-transparent text-inherit hover:bg-board-ink hover:text-board"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-control text-mute hover:bg-surface2 hover:text-ink"
         aria-label="Switch theme"
       >
-        <span class="theme-icon-moon flex"><Moon size={20} strokeWidth={2.2} aria-hidden="true" /></span>
-        <span class="theme-icon-sun flex"><Sun size={20} strokeWidth={2.2} aria-hidden="true" /></span>
+        <span class="theme-icon-moon flex"><Moon size={20} strokeWidth={2} aria-hidden="true" /></span>
+        <span class="theme-icon-sun flex"><Sun size={20} strokeWidth={2} aria-hidden="true" /></span>
       </button>
     </div>
   </div>

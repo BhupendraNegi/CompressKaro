@@ -4,12 +4,12 @@ import { base } from '../../lib/paths';
 import Wordmark from './Wordmark.astro';
 ---
 
-<footer class="foot text-[#f1f0ff]">
-  <div class="mx-auto max-w-[1240px] px-5 pt-14 pb-8 md:px-8">
-    <div class="flex flex-col gap-10 lg:flex-row lg:gap-16">
+<footer class="border-t border-line bg-surface">
+  <div class="wrap pt-12 pb-8">
+    <div class="flex flex-col gap-10 lg:flex-row lg:gap-14">
       <div class="lg:w-[240px] lg:flex-none">
-        <p class="m-0 text-[#ffd21f]"><Wordmark /></p>
-        <p class="mt-3 mb-0 text-base leading-snug text-[#c5c3ea]">
+        <Wordmark />
+        <p class="mt-4 max-w-[36ch] text-sm text-mute">
           Free PDF and image tools that run in your browser. Your files are never uploaded.
         </p>
       </div>
@@ -17,10 +17,10 @@ import Wordmark from './Wordmark.astro';
         {
           footerColumns.map((col) => (
             <nav aria-label={col.title}>
-              <p class="mt-0 mb-2 text-base font-bold">{col.title}</p>
+              <p class="mb-2 text-sm font-semibold">{col.title}</p>
               <div class="flex flex-col">
                 {col.tools.map((t) => (
-                  <a href={`${base}${t.slug}/`} class="py-1 text-base leading-snug text-[#c5c3ea] no-underline hover:text-white hover:underline hover:underline-offset-4">
+                  <a href={`${base}${t.slug}/`} class="py-1 text-sm text-mute hover:text-accent hover:underline hover:underline-offset-4">
                     {t.name}
                   </a>
                 ))}
@@ -30,17 +30,8 @@ import Wordmark from './Wordmark.astro';
         }
       </div>
     </div>
-    <p class="mt-12 mb-0 text-[15px] text-[#c5c3ea]">
+    <p class="mt-10 border-t border-line pt-6 text-sm text-mute">
       © 2026 CompressKaro. We count page visits with Google Analytics, but we never see your files.
     </p>
   </div>
 </footer>
-
-<style>
-  .foot {
-    background: #17154d;
-  }
-  .foot :focus-visible {
-    outline-color: #ffd21f;
-  }
-</style>
