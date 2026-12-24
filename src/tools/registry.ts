@@ -76,7 +76,7 @@ export const tools: ToolConfig[] = [
   },
   {
     ...tool({ slug: 'reorder-pdf', name: 'Reorder Pages', desc: 'Rearrange pages in any order', category: 'organize', icon: 'pages', verb: 'Reorder',
-      options: [txt('order', 'New page order', 'e.g. 3, 1, 2, 4', 'Drag the page thumbnails above, or type the order here.')] }),
+      options: [txt('order', 'New page order', 'e.g. 3, 1, 2, 4', 'Drag the page thumbnails, or type the order here.')] }),
     steps: [
       'Drop your PDF into the box above.',
       'Drag the page thumbnails into the order you want (or type it, like “3, 1, 2”).',
@@ -91,7 +91,7 @@ export const tools: ToolConfig[] = [
   },
   {
     ...tool({ slug: 'extract-pdf', name: 'Extract Pages', desc: 'Pull selected pages into a new PDF', category: 'organize', icon: 'extract', verb: 'Extract',
-      options: [txt('pages', 'Pages to extract', 'e.g. 1, 4-6', 'Click the thumbnails above, or type page numbers and ranges.')] }),
+      options: [txt('pages', 'Pages to extract', 'e.g. 1, 4-6', 'Click the thumbnails, or type page numbers and ranges.')] }),
     steps: [
       'Drop your PDF into the box above.',
       'Click the page thumbnails you want (or type them, like “1, 4-6”).',
@@ -106,7 +106,7 @@ export const tools: ToolConfig[] = [
   },
   {
     ...tool({ slug: 'delete-pdf', name: 'Delete Pages', desc: 'Remove unwanted pages from a PDF', category: 'organize', icon: 'del', verb: 'Delete',
-      options: [txt('pages', 'Pages to delete', 'e.g. 2, 7-9', 'Click the thumbnails above, or type page numbers and ranges.')] }),
+      options: [txt('pages', 'Pages to delete', 'e.g. 2, 7-9', 'Click the thumbnails, or type page numbers and ranges.')] }),
     steps: [
       'Drop your PDF into the box above.',
       'Click the thumbnails of the pages you want gone (or type them, like “2, 7-9”).',
@@ -444,7 +444,7 @@ export const tools: ToolConfig[] = [
     ],
   },
   {
-    ...tool({ slug: 'favicon-generator', name: 'Favicon Generator', desc: 'One image → every favicon size', category: 'image', icon: 'img', verb: 'Generate', accept: 'image/*' }),
+    ...tool({ slug: 'favicon-generator', name: 'Favicon Generator', desc: 'Every favicon size from one image', category: 'image', icon: 'img', verb: 'Generate', accept: 'image/*' }),
     steps: [
       'Drop a square-ish logo or icon into the box above (512px+ recommended).',
       'Hit “Generate Karo” — no options needed.',
@@ -514,8 +514,8 @@ export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug);
 const categoryLabels: Record<ToolCategory, string> = {
   organize: 'Organize',
   convert: 'Convert',
-  optimize: 'Optimize & Security',
-  annotate: 'Annotate & Edit',
+  optimize: 'Optimize & secure',
+  annotate: 'Sign & edit',
   image: 'All image tools',
 };
 
@@ -523,15 +523,15 @@ const byCategory = (cat: ToolCategory) => tools.filter((t) => t.category === cat
 
 export const homeSections = [
   {
-    title: 'PDF Tools',
-    sub: 'Merge, split, compress, sign — sab kuch, right in your browser.',
+    title: 'PDF tools',
+    sub: 'Merge, split, compress, sign. Sab kuch, right in your browser.',
     groups: (['organize', 'convert', 'optimize', 'annotate'] as ToolCategory[]).map((c) => ({
       label: categoryLabels[c],
       tools: byCategory(c),
     })),
   },
   {
-    title: 'Image Tools',
+    title: 'Image tools',
     sub: 'Compress, resize and convert images without uploading them anywhere.',
     groups: [{ label: categoryLabels.image, tools: byCategory('image') }],
   },
@@ -544,7 +544,7 @@ const bySlugs = (slugs: string[]) => slugs.map((s) => toolBySlug(s)!);
 export const footerColumns = [
   { title: 'Organize', tools: bySlugs(['merge-pdf', 'split-pdf', 'reorder-pdf', 'extract-pdf', 'delete-pdf', 'rotate-pdf', 'crop-pdf']) },
   { title: 'Convert', tools: bySlugs(['images-to-pdf', 'pdf-to-images', 'pdf-to-text', 'create-pdf']) },
-  { title: 'Edit & Annotate', tools: bySlugs(['sign-pdf', 'annotate-pdf', 'watermark-pdf', 'page-numbers-pdf', 'header-footer-pdf']) },
-  { title: 'Optimize & Security', tools: bySlugs(['compress-pdf', 'protect-pdf', 'unlock-pdf', 'pdf-metadata']) },
-  { title: 'Image Tools', tools: bySlugs(['compress-image', 'resize-image', 'convert-webp', 'convert-image', 'crop-image', 'rotate-flip-image', 'strip-exif', 'watermark-image', 'favicon-generator', 'bulk-image']) },
+  { title: 'Sign & edit', tools: bySlugs(['sign-pdf', 'annotate-pdf', 'watermark-pdf', 'page-numbers-pdf', 'header-footer-pdf']) },
+  { title: 'Optimize & secure', tools: bySlugs(['compress-pdf', 'protect-pdf', 'unlock-pdf', 'pdf-metadata']) },
+  { title: 'Image tools', tools: bySlugs(['compress-image', 'resize-image', 'convert-webp', 'convert-image', 'crop-image', 'rotate-flip-image', 'strip-exif', 'watermark-image', 'favicon-generator', 'bulk-image']) },
 ];

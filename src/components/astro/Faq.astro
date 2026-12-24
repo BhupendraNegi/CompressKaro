@@ -1,0 +1,25 @@
+---
+import type { Faq } from '../../tools/types';
+
+interface Props {
+  faqs: Faq[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<div class="border-t-2 border-ink">
+  {
+    faqs.map((f) => (
+      <details class="group border-b border-line">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg leading-snug font-semibold hover:text-accent [&::-webkit-details-marker]:hidden">
+          {f.q}
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="flex-none transition-transform group-open:rotate-45" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </summary>
+        <p class="mt-0 mb-5 max-w-[68ch] text-mute">{f.a}</p>
+      </details>
+    ))
+  }
+</div>

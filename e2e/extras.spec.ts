@@ -25,7 +25,7 @@ async function addGeneratedImage(page: Page, name: string, size = 512) {
 test('favicon-generator produces the zip pack', async ({ page }) => {
   await page.goto('/favicon-generator/');
   await addGeneratedImage(page, 'logo.png');
-  await page.getByRole('button', { name: 'Generate Karo →' }).click();
+  await page.getByRole('button', { name: 'Generate Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 20_000 });
 
   const downloadPromise = page.waitForEvent('download');
@@ -37,7 +37,7 @@ test('bulk-image zips the processed batch', async ({ page }) => {
   await page.goto('/bulk-image/');
   await addGeneratedImage(page, 'a.png', 2400);
   await page.getByLabel('Max width (optional)').fill('800');
-  await page.getByRole('button', { name: 'Process Karo →' }).click();
+  await page.getByRole('button', { name: 'Process Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 20_000 });
 
   const downloadPromise = page.waitForEvent('download');

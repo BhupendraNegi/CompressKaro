@@ -1,36 +1,52 @@
 @import 'tailwindcss';
 
-/* Design tokens — docs/Design-System.md §3. Theme flips via data-theme on <html>. */
+/* Design tokens — docs/Design-System.md §3. Theme flips via data-theme on <html>.
+   The world is a neighbourhood photocopy shop: a yellow shop board, carbon-ink
+   indigo, and the coloured sheets of a triplicate form. */
 :root {
-  --bg: #faf9f7;
+  --bg: #f5f5fb;
   --surface: #ffffff;
-  --surface2: #f4f2ee;
-  --text: #1d1a17;
-  --muted: #7a736b;
-  --line: #e8e4de;
-  --accent: oklch(0.6 0.19 25);
+  --surface2: #ebebf6;
+  --text: #17154d;
+  --muted: #57557f;
+  --line: #d3d2e6;
+  --accent: #2b27a8;
   --accent-ink: #ffffff;
-  --accent-soft: oklch(0.96 0.02 25);
-  --shadow: 0 1px 2px rgba(29, 26, 23, 0.04), 0 8px 24px rgba(29, 26, 23, 0.06);
-  --shadow-lg: 0 2px 4px rgba(29, 26, 23, 0.05), 0 16px 48px rgba(29, 26, 23, 0.1);
+  --accent-soft: #e3e2f8;
+  --board: #ffd21f;
+  --board-ink: #17154d;
+  --alert: #ffe1dc;
+  --sheet-organize: #c3e0ff;
+  --sheet-convert: #bdeccb;
+  --sheet-optimize: #ffe88a;
+  --sheet-annotate: #ffc9dc;
+  --sheet-image: #ffd3ad;
+  color-scheme: light;
 }
 
 html[data-theme='dark'] {
-  --bg: #161311;
-  --surface: #201c19;
-  --surface2: #292420;
-  --text: #f3efeb;
-  --muted: #a39a90;
-  --line: #332d28;
-  --accent: oklch(0.66 0.18 25);
-  --accent-ink: #1d1a17;
-  --accent-soft: oklch(0.28 0.05 25);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.25), 0 16px 48px rgba(0, 0, 0, 0.45);
+  --bg: #100e36;
+  --surface: #1a184a;
+  --surface2: #25235d;
+  --text: #f1f0ff;
+  --muted: #b1afdb;
+  --line: #3a3778;
+  --accent: #ffd21f;
+  --accent-ink: #17154d;
+  --accent-soft: #35326f;
+  --board: #24216b;
+  --board-ink: #ffd21f;
+  --alert: #5c1f2b;
+  --sheet-organize: #1d4273;
+  --sheet-convert: #17513d;
+  --sheet-optimize: #6b5300;
+  --sheet-annotate: #6b2549;
+  --sheet-image: #6b3a16;
+  color-scheme: dark;
 }
 
 /* Map tokens into Tailwind utilities: bg-bg, bg-surface, text-ink, text-mute,
-   border-line, bg-accent, text-accent-ink, bg-accent-soft, shadow-card… */
+   border-line, bg-accent, text-accent-ink, bg-board, rounded-sheet… */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -41,53 +57,69 @@ html[data-theme='dark'] {
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --shadow-card: var(--shadow);
-  --shadow-card-lg: var(--shadow-lg);
-  --font-sans: 'Instrument Sans', Helvetica, Arial, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --color-board: var(--board);
+  --color-board-ink: var(--board-ink);
+  --color-alert: var(--alert);
+  /* Paper is square-cornered; only things you press are rounded. */
+  --radius-sheet: 3px;
+  --radius-press: 10px;
+  --font-sans: 'Anek Latin Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-sign: 'Instrument Serif', Georgia, serif;
 }
+
+/* A tool category's paper colour, set with data-sheet="<category>". */
+[data-sheet='organize'] { --sheet: var(--sheet-organize); }
+[data-sheet='convert'] { --sheet: var(--sheet-convert); }
+[data-sheet='optimize'] { --sheet: var(--sheet-optimize); }
+[data-sheet='annotate'] { --sheet: var(--sheet-annotate); }
+[data-sheet='image'] { --sheet: var(--sheet-image); }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-input::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: var(--muted);
-  opacity: 0.8;
+  opacity: 1;
 }
 
-/* Visible keyboard focus everywhere, in the brand accent. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+/* On the board the accent can vanish into the background. */
+.on-board :focus-visible {
+  outline-color: var(--board-ink);
+}
+
+/* Lettering that squeezes — docs/Design-System.md §2. Wide = big, tight = small. */
+.wide { font-stretch: 125%; }
+.tight { font-stretch: 75%; }
 
 /* Motion — docs/Design-System.md §7 */
-@keyframes ck-pop {
-  0% { transform: scale(0.4); opacity: 0; }
-  60% { transform: scale(1.08); }
-  100% { transform: scale(1); opacity: 1; }
+@keyframes ck-squeeze {
+  from { font-stretch: 125%; }
+  to { font-stretch: 75%; }
 }
-@keyframes ck-draw {
-  from { stroke-dashoffset: 48; }
-  to { stroke-dashoffset: 0; }
+.squeeze {
+  font-stretch: 75%;
+  animation: ck-squeeze 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.45s backwards;
 }
-@keyframes ck-rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes ck-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+@keyframes ck-shrink {
+  from { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

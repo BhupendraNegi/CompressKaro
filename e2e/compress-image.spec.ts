@@ -35,7 +35,7 @@ test('compresses a photo to under the target KB', async ({ page }) => {
 
   await page.getByLabel('Target size (optional)').fill('50');
 
-  await page.getByRole('button', { name: 'Compress Karo →' }).click();
+  await page.getByRole('button', { name: 'Compress Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('photo-compressed.jpg')).toBeVisible();
 

@@ -37,7 +37,7 @@ export interface ToolConfig {
   maxFiles?: number;
   /** Tool can run without any file (e.g. Create PDF's text editor) */
   optionalFile?: boolean;
-  /** Verb for the Hinglish action button: "{verb} Karo →" */
+  /** Verb for the Hinglish action button: "{verb} Karo" */
   verb: string;
   options: ToolOption[];
   /** 3–4 step "How to use" section */

@@ -17,7 +17,13 @@ test('dropping a wrong file type shows a friendly notice, not a crash', async ({
   await expect(page.getByText('Drop your files here')).toBeVisible();
 });
 
-test('tool pages show the ad slot placeholder', async ({ page }) => {
-  await page.goto('/compress-image/');
-  await expect(page.getByLabel('Advertisement')).toBeVisible();
+test('after an error, “Try again” keeps the files', async ({ page }) => {
+  await page.goto('/merge-pdf/');
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') },
+    { name: 'also-broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('nope') },
+  ]);
+  await page.getByRole('button', { name: 'Merge Karo' }).click();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByText('2 files')).toBeVisible();
 });

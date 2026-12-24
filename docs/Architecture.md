@@ -105,7 +105,7 @@ CompressKaro/
 │  ├─ layouts/
 │  │  └─ BaseLayout.astro         # head/meta/OG/JSON-LD, header, footer, theme script
 │  ├─ components/
-│  │  ├─ astro/                   # static: Header, Footer, TrustChips, HowTo, FaqBlock, AdSlot
+│  │  ├─ astro/                   # static: Header, Footer, Wordmark, Faq, Icon
 │  │  └─ react/                   # islands: ToolShell, Dropzone, FileList, OptionsPanel,
 │  │                              #   ProgressCard, DoneCard, PdfPagePicker, PlacementOverlay,
 │  │                              #   SignaturePad, CropBox, ToolSearch (homepage island)

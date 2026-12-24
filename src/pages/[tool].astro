@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/astro/Icon.astro';
-import TrustChips from '../components/astro/TrustChips.astro';
-import AdSlot from '../components/astro/AdSlot.astro';
+import Faq from '../components/astro/Faq.astro';
 import { ToolShell } from '../components/react/ToolShell';
 import { liveTools, tools } from '../tools/registry';
 import { base } from '../lib/paths';
+import { toToolLink } from '../lib/suggest';
 import type { ToolConfig } from '../tools/types';
 
 export function getStaticPaths() {
@@ -18,6 +18,8 @@ interface Props {
 
 const { tool } = Astro.props;
 const isLive = liveTools.has(tool.slug);
+const links = tools.filter((t) => liveTools.has(t.slug)).map(toToolLink);
+const related = tools.filter((t) => t.category === tool.category && t.slug !== tool.slug);
 
 const faqJsonLd =
   tool.faqs.length > 0
@@ -37,86 +39,64 @@ const faqJsonLd =
   {faqJsonLd && <script type="application/ld+json" set:html={faqJsonLd} slot="head" />}
 
   <main>
-    <section class="mx-auto max-w-[1200px] px-5 pt-7 pb-12">
-      <a href={base} class="inline-flex items-center gap-1.5 text-sm font-medium text-mute no-underline hover:text-accent">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-[15px] w-[15px]" aria-hidden="true">
-          <polyline points="14 6 8 12 14 18"></polyline>
-        </svg>
-        All tools
-      </a>
-
-      <div class="mt-5 flex flex-wrap items-end justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <span class="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-2xl bg-accent-soft text-accent">
-            <Icon name={tool.icon} size={26} />
-          </span>
-          <div>
-            <h1 class="m-0 font-serif text-[clamp(28px,5vw,38px)] leading-[1.1] font-normal tracking-[-0.01em]">{tool.name}</h1>
-            <p class="mt-1 mb-0 text-[15px] text-mute">{tool.desc}</p>
-          </div>
-        </div>
-        <TrustChips variant="small" />
-      </div>
-
-      <div class="mt-6 gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-        <div class="min-w-0">
-          {
-            isLive ? (
-              <ToolShell client:load config={tool} />
-            ) : (
-              <div class="mt-1.5 rounded-[20px] border-2 border-dashed border-line bg-surface px-6 py-14 text-center">
-                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-accent-soft text-accent">
-                  <Icon name={tool.icon} size={28} />
-                </div>
-                <p class="mt-5 mb-0 font-serif text-2xl italic text-accent">Ban raha hai…</p>
-                <p class="mx-auto mt-2 mb-0 max-w-[400px] text-sm text-mute">
-                  This tool is coming soon — we're building it right now. Everything will run privately in your browser, like every CompressKaro tool.
-                </p>
-                <a href={base} class="mt-[18px] inline-block text-[13.5px] font-medium text-accent underline underline-offset-[3px]">
-                  Browse the tools that are live →
-                </a>
-              </div>
-            )
-          }
-
-          <AdSlot />
-
-          {
-            tool.faqs.length > 0 && (
-              <section class="mt-10">
-                <h2 class="mb-4 font-serif text-2xl font-normal">FAQs</h2>
-                <div class="flex flex-col gap-3">
-                  {tool.faqs.map((f) => (
-                    <details class="rounded-2xl border border-line bg-surface px-5 py-4 transition-colors hover:border-accent">
-                      <summary class="cursor-pointer text-[15px] font-semibold">{f.q}</summary>
-                      <p class="mt-2 mb-0 text-sm leading-relaxed text-mute">{f.a}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            )
-          }
-        </div>
-
-        {
-          tool.steps.length > 0 && (
-            <aside class="mt-10 rounded-[20px] border border-line bg-surface p-6 shadow-card lg:sticky lg:top-20 lg:mt-1.5">
-              <h2 class="mt-0 mb-4 font-serif text-xl font-normal">How to use {tool.name}</h2>
-              <ol class="m-0 flex list-none flex-col gap-3.5 p-0">
-                {tool.steps.map((s, i) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-[7px] bg-accent text-xs font-bold text-accent-ink">{i + 1}</span>
-                    <p class="m-0 text-[14px] leading-relaxed text-ink">{s}</p>
-                  </li>
-                ))}
-              </ol>
-              <p class="mt-5 mb-0 border-t border-line pt-4 text-[12.5px] leading-relaxed text-mute">
-                Everything happens on your device — close the tab and nothing is left behind.
-              </p>
-            </aside>
-          )
-        }
+    <!-- Title on the category's coloured sheet; the tool sits half over it -->
+    <section class="bg-(--sheet)" data-sheet={tool.category}>
+      <div class="mx-auto max-w-[1240px] px-5 pt-8 pb-24 md:px-8 md:pt-12">
+        <h1 class="m-0 text-[clamp(42px,7vw,76px)] leading-[0.92] font-extrabold">{tool.name}</h1>
+        <p class="mt-2 mb-0 text-xl leading-snug font-medium">{tool.desc}. Free, and your file never leaves your device.</p>
       </div>
     </section>
+
+    <div class="mx-auto -mt-16 max-w-[1240px] px-5 pb-20 md:px-8">
+      {
+        isLive ? (
+          <ToolShell client:load config={tool} tools={links} />
+        ) : (
+          <div class="rounded-sheet border-2 border-dashed border-ink bg-surface px-6 py-14">
+            <p class="m-0 text-[32px] leading-none font-extrabold">Ban raha hai…</p>
+            <p class="mt-3 mb-0 max-w-[50ch] text-mute">We’re still building this tool. Like the others, it will run in your browser.</p>
+            <a href={`${base}#tools`} class="mt-5 inline-block font-semibold text-accent underline underline-offset-4">See the tools that are ready</a>
+          </div>
+        )
+      }
+
+      {
+        tool.steps.length > 0 && (
+          <section class="mt-16">
+            <h2 class="m-0 text-[32px] leading-none font-extrabold">How to use {tool.name}</h2>
+            <ol class="m-0 mt-6 grid list-none gap-x-8 gap-y-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+              {tool.steps.map((s, i) => (
+                <li class="flex gap-3 border-t-2 border-ink pt-3 lg:block">
+                  <span class="wide block w-7 flex-none text-[28px] leading-none font-extrabold text-accent" aria-hidden="true">{i + 1}</span>
+                  <p class="m-0 lg:mt-2">{s}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <div class="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {
+          tool.faqs.length > 0 && (
+            <section>
+              <h2 class="mt-0 mb-5 text-[32px] leading-none font-extrabold">Questions people ask</h2>
+              <Faq faqs={tool.faqs} />
+            </section>
+          )
+        }
+        <nav aria-label="Similar tools">
+          <h2 class="mt-0 mb-5 text-[32px] leading-none font-extrabold">Similar tools</h2>
+          <div class="rounded-sheet bg-(--sheet) py-2" data-sheet={tool.category}>
+            {related.map((t) => (
+              <a href={`${base}${t.slug}/`} class="flex items-center gap-3 px-4 py-2.5 text-lg leading-tight font-semibold text-ink no-underline hover:bg-ink hover:text-bg focus-visible:-outline-offset-3">
+                <Icon name={t.icon} size={22} />
+                {t.name}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </div>
   </main>
 </BaseLayout>

@@ -1,3 +1,4 @@
+import '@fontsource/instrument-serif/400-italic.css';
 import { useEffect, useRef, useState } from 'react';
 import type { PanelBaseProps } from './toolPanels';
 
@@ -110,8 +111,8 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Signature source */}
-      <div className="rounded-[20px] border border-line bg-surface p-[18px] shadow-card">
-        <p className="mb-3 text-[13px] font-semibold tracking-[0.08em] text-mute uppercase">Your signature</p>
+      <div className="rounded-sheet border border-line bg-surface p-5">
+        <p className="mb-3 text-xl leading-tight font-bold">Your signature</p>
         <div className="mb-3 flex gap-2" role="tablist">
           {(['draw', 'type'] as const).map((t) => (
             <button
@@ -120,7 +121,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium ${tab === t ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-ink'}`}
+              className={`cursor-pointer rounded-press border px-4 py-2 text-base font-medium ${tab === t ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-ink'}`}
             >
               {t === 'draw' ? 'Draw' : 'Type'}
             </button>
@@ -133,7 +134,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
               width={560}
               height={160}
               aria-label="Signature pad — draw with your mouse or finger"
-              className="w-full touch-none rounded-xl border border-dashed border-line bg-bg"
+              className="block w-full max-w-[560px] touch-none rounded-sheet border border-dashed border-line bg-bg"
               onPointerDown={(e) => {
                 drawing.current = true;
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -159,9 +160,9 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
               }}
             />
             <div className="mt-2 flex items-center justify-between">
-              <p className="m-0 text-[12.5px] text-mute">Sign above with your mouse or finger.</p>
+              <p className="m-0 text-base text-mute">Sign above with your mouse or finger.</p>
               {hasInk && (
-                <button type="button" onClick={clearPad} className="cursor-pointer border-none bg-transparent text-[13px] font-medium text-accent">
+                <button type="button" onClick={clearPad} className="cursor-pointer border-none bg-transparent text-base font-semibold text-accent underline underline-offset-4">
                   Clear
                 </button>
               )}
@@ -174,17 +175,17 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
             onChange={(e) => emitTypedSig(e.target.value)}
             placeholder="e.g. Priya Sharma"
             aria-label="Type your name to generate a signature"
-            className="w-full rounded-xl border border-line bg-bg px-3.5 py-[11px] font-serif text-xl italic text-ink outline-none focus:border-accent"
+            className="w-full rounded-sheet border border-line bg-bg px-3.5 py-[11px] font-sign text-xl italic text-ink focus:border-accent"
           />
         )}
       </div>
 
       {/* Placement */}
-      <div className="rounded-[20px] border border-line bg-surface p-[18px] shadow-card">
+      <div className="rounded-sheet border border-line bg-surface p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="m-0 text-[13px] font-semibold tracking-[0.08em] text-mute uppercase">Click the page to place it</p>
+          <p className="m-0 text-xl leading-tight font-bold">Click the page to place it</p>
           {pageCount > 1 && (
-            <label className="flex items-center gap-2 text-[13px] text-mute">
+            <label className="flex items-center gap-2 text-base text-mute">
               Page
               <input
                 type="number"
@@ -192,7 +193,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
                 max={pageCount}
                 value={pageNum}
                 onChange={(e) => setPageNum(Math.min(pageCount, Math.max(1, Number(e.target.value) || 1)))}
-                className="w-16 rounded-lg border border-line bg-bg px-2 py-1 text-ink"
+                className="w-16 rounded-sheet border border-line bg-bg px-2 py-1 text-ink"
               />
               of {pageCount}
             </label>
@@ -201,7 +202,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
         {preview ? (
           <div
             ref={previewRef}
-            className="relative mx-auto max-w-[560px] cursor-crosshair overflow-hidden rounded-lg border border-line select-none"
+            className="relative mx-auto max-w-[560px] cursor-crosshair overflow-hidden rounded-sheet border border-line select-none"
             onPointerDown={(e) => {
               dragging.current = true;
               place(e);
@@ -231,10 +232,10 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
             )}
           </div>
         ) : (
-          <p className="m-0 py-4 text-center text-[13px] text-mute">Rendering page preview…</p>
+          <p className="m-0 py-4 text-center text-base text-mute">Rendering page preview…</p>
         )}
         <div className="mt-3 flex items-center gap-3">
-          <label htmlFor="sig-size" className="text-sm font-semibold">
+          <label htmlFor="sig-size" className="text-base font-semibold">
             Size
           </label>
           <input
@@ -246,7 +247,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
             onChange={(e) => onChange('placement', JSON.stringify({ page: placement.page ?? pageNum, x: placement.x ?? 0.5, y: placement.y ?? 0.8, w: Number(e.target.value) / 100 }))}
             className="flex-1 cursor-pointer accent-accent"
           />
-          <span className="text-[13px] font-medium text-accent">{Math.round(widthFrac * 100)}%</span>
+          <span className="w-12 text-right font-semibold text-accent">{Math.round(widthFrac * 100)}%</span>
         </div>
       </div>
     </div>
