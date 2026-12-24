@@ -16,7 +16,7 @@ test('rotate-pdf: clicking a thumbnail rotates only that page', async ({ page })
   await page.getByRole('button', { name: 'Page 2', exact: true }).click({ timeout: 15_000 });
   await expect(page.getByLabel('Pages (optional)')).toHaveValue('2');
 
-  await page.getByRole('button', { name: 'Rotate Karo →' }).click();
+  await page.getByRole('button', { name: 'Rotate Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 15_000 });
 
   const downloadPromise = page.waitForEvent('download');
@@ -32,7 +32,7 @@ test('delete-pdf: typed selection removes pages', async ({ page }) => {
   await page.locator('input[type="file"]').setInputFiles([{ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdf(4) }]);
   await page.getByLabel('Pages to delete').fill('2, 4');
 
-  await page.getByRole('button', { name: 'Delete Karo →' }).click();
+  await page.getByRole('button', { name: 'Delete Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 15_000 });
 
   const downloadPromise = page.waitForEvent('download');

@@ -1,32 +1,29 @@
 ---
 import { Moon, Sun } from 'lucide-react';
 import { base } from '../../lib/paths';
+import Wordmark from './Wordmark.astro';
 ---
 
-<header class="sticky top-0 z-50 border-b border-line backdrop-blur-md" style="background: color-mix(in oklab, var(--bg) 88%, transparent)">
-  <div class="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-3 px-5">
-    <a href={base} class="flex items-baseline gap-0.5 text-ink no-underline">
-      <span class="text-xl font-bold tracking-tight">Compress</span><span class="font-serif text-[22px] italic text-accent">Karo</span>
-    </a>
-    <button
-      id="theme-toggle"
-      type="button"
-      class="group flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-[7px] text-[13px] font-medium text-ink transition-colors hover:border-accent"
-      aria-label="Switch theme"
-    >
-      <span class="theme-icon-moon flex text-accent transition-transform duration-300 group-hover:-rotate-25">
-        <Moon size={14} strokeWidth={2.2} aria-hidden="true" />
-      </span>
-      <span class="theme-icon-sun flex text-accent transition-transform duration-300 group-hover:rotate-45">
-        <Sun size={14} strokeWidth={2.2} aria-hidden="true" />
-      </span>
-      <span id="theme-label"></span>
-    </button>
+<header class="on-board bg-board text-board-ink">
+  <div class="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-5 md:px-8">
+    <a href={base} aria-label="CompressKaro home" class="text-inherit no-underline"><Wordmark /></a>
+    <div class="flex items-center gap-2">
+      <a href={`${base}#tools`} class="rounded-press px-3 py-2 text-[17px] font-semibold text-inherit no-underline hover:underline hover:underline-offset-4">All tools</a>
+      <button
+        id="theme-toggle"
+        type="button"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-press border-none bg-transparent text-inherit hover:bg-board-ink hover:text-board"
+        aria-label="Switch theme"
+      >
+        <span class="theme-icon-moon flex"><Moon size={20} strokeWidth={2.2} aria-hidden="true" /></span>
+        <span class="theme-icon-sun flex"><Sun size={20} strokeWidth={2.2} aria-hidden="true" /></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <style>
-  /* Show the icon of the theme you'd switch TO (matches the label). */
+  /* Show the icon of the theme you'd switch TO. */
   html[data-theme='dark'] .theme-icon-moon {
     display: none;
   }
@@ -37,12 +34,6 @@ import { base } from '../../lib/paths';
 
 <script>
   const root = document.documentElement;
-  const label = document.getElementById('theme-label')!;
-
-  const paint = () => {
-    label.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
-  };
-  paint();
 
   document.getElementById('theme-toggle')!.addEventListener('click', () => {
     const dark = root.getAttribute('data-theme') !== 'dark';
@@ -52,6 +43,5 @@ import { base } from '../../lib/paths';
     } catch {
       /* private mode */
     }
-    paint();
   });
 </script>

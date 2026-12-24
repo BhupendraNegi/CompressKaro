@@ -23,6 +23,12 @@ const parseSelection = (value: string): Set<number> => {
   return set;
 };
 
+const chevron = (points: string) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points={points} />
+  </svg>
+);
+
 /**
  * pdfjs page thumbnails — the shared PDF page infrastructure. Reorder mode
  * emits "3, 1, 2" order text; select mode emits "1, 4" selection text. Both
@@ -81,15 +87,15 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
     emit([...next].sort((a, b) => a - b).join(', '));
   };
 
-  if (error) return <p className="m-0 rounded-xl border border-line bg-surface2 p-3 text-[13px] text-mute">{error}</p>;
-  if (!thumbs.length) return <p className="m-0 py-4 text-center text-[13px] text-mute">Rendering page previews…</p>;
+  if (error) return <p className="m-0 rounded-sheet border border-line bg-surface2 p-3 text-base text-mute">{error}</p>;
+  if (!thumbs.length) return <p className="m-0 py-4 text-center text-base text-mute">Rendering page previews…</p>;
 
   return (
-    <div className="rounded-[20px] border border-line bg-surface p-[18px] shadow-card">
-      <p className="mb-3 text-[13px] font-semibold tracking-[0.08em] text-mute uppercase">
-        {mode === 'reorder' ? 'Pages — drag into the new order' : 'Pages — click to select'}
+    <div className="rounded-sheet border border-line bg-surface p-5">
+      <p className="mb-3 text-xl leading-tight font-bold">
+        {mode === 'reorder' ? 'Drag the pages into order' : 'Click the pages you want'}
       </p>
-      <ol className="m-0 grid list-none gap-2.5 p-0" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))' }}>
+      <ol className="m-0 grid list-none gap-2.5 p-0" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))' }}>
         {thumbs.map((t, i) => {
           const selected = mode === 'select' && selection.has(t.page);
           return (
@@ -105,16 +111,16 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
                     move(dragIdx, i);
                     setDragIdx(i);
                   }}
-                  className={`cursor-grab rounded-xl border p-1.5 text-center transition ${dragIdx === i ? 'border-accent bg-accent-soft' : 'border-line bg-bg'}`}
+                  className={`cursor-grab rounded-sheet border p-1.5 text-center transition ${dragIdx === i ? 'border-accent bg-accent-soft' : 'border-line bg-bg'}`}
                 >
-                  <img src={t.url} alt={`Page ${t.page}`} className="w-full rounded-md border border-line" />
+                  <img src={t.url} alt={`Page ${t.page}`} className="w-full rounded-sheet border border-line" />
                   <div className="mt-1 flex items-center justify-center gap-1">
-                    <span className="flex h-[18px] w-[18px] items-center justify-center rounded-md bg-accent text-[10px] font-bold text-accent-ink">{i + 1}</span>
-                    <span className="text-[11px] text-mute">was p{t.page}</span>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-sheet bg-accent text-sm font-bold text-accent-ink">{i + 1}</span>
+                    <span className="text-base text-mute">was p{t.page}</span>
                   </div>
                   <div className="mt-1 flex justify-center gap-1">
-                    <button type="button" aria-label={`Move page ${t.page} earlier`} onClick={() => move(i, i - 1)} className="cursor-pointer rounded border-none bg-transparent px-1 text-mute hover:text-ink">←</button>
-                    <button type="button" aria-label={`Move page ${t.page} later`} onClick={() => move(i, i + 1)} className="cursor-pointer rounded border-none bg-transparent px-1 text-mute hover:text-ink">→</button>
+                    <button type="button" aria-label={`Move page ${t.page} earlier`} onClick={() => move(i, i - 1)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sheet border-none bg-transparent text-mute hover:text-ink">{chevron('14 6 8 12 14 18')}</button>
+                    <button type="button" aria-label={`Move page ${t.page} later`} onClick={() => move(i, i + 1)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sheet border-none bg-transparent text-mute hover:text-ink">{chevron('10 6 16 12 10 18')}</button>
                   </div>
                 </div>
               ) : (
@@ -123,10 +129,10 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
                   aria-pressed={selected}
                   aria-label={`Page ${t.page}${selected ? ', selected' : ''}`}
                   onClick={() => toggle(t.page)}
-                  className={`w-full cursor-pointer rounded-xl border p-1.5 text-center transition ${selected ? 'border-accent bg-accent-soft' : 'border-line bg-bg hover:border-accent'}`}
+                  className={`w-full cursor-pointer rounded-sheet border p-1.5 text-center transition ${selected ? 'border-accent bg-accent-soft' : 'border-line bg-bg hover:border-accent'}`}
                 >
-                  <img src={t.url} alt="" className="w-full rounded-md border border-line" />
-                  <span className={`mt-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-md px-1 text-[10px] font-bold ${selected ? 'bg-accent text-accent-ink' : 'bg-surface2 text-mute'}`}>
+                  <img src={t.url} alt="" className="w-full rounded-sheet border border-line" />
+                  <span className={`mt-1 inline-flex h-6 min-w-6 items-center justify-center rounded-sheet px-1 text-sm font-bold ${selected ? 'bg-accent text-accent-ink' : 'bg-surface2 text-mute'}`}>
                     {t.page}
                   </span>
                 </button>

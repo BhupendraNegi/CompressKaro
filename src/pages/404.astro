@@ -4,10 +4,9 @@ import { base } from '../lib/paths';
 ---
 
 <BaseLayout title="Page not found — CompressKaro" description="That page doesn't exist. Browse our free, private PDF and image tools.">
-  <main class="mx-auto max-w-[920px] px-5 py-24 text-center">
-    <p class="m-0 font-serif text-[64px] italic text-accent">404</p>
-    <h1 class="mt-2 mb-0 text-2xl font-semibold">Yeh page nahi mila.</h1>
-    <p class="mt-3 text-[15px] text-mute">The page you're looking for doesn't exist — but the tools do.</p>
-    <a href={base} class="mt-6 inline-block rounded-[14px] bg-accent px-7 py-3.5 font-semibold text-accent-ink no-underline shadow-card-lg">Browse all tools</a>
+  <main class="mx-auto max-w-[1240px] px-5 py-20 md:px-8">
+    <h1 class="m-0 text-[clamp(44px,9vw,96px)] leading-[0.92] font-extrabold">Yeh page nahi mila.</h1>
+    <p class="mt-4 mb-0 text-xl text-mute">This page doesn’t exist, but all 30 tools do.</p>
+    <a href={`${base}#tools`} class="mt-7 inline-flex h-14 items-center rounded-press bg-accent px-7 text-lg font-bold text-accent-ink no-underline hover:underline hover:underline-offset-4">See all tools</a>
   </main>
 </BaseLayout>

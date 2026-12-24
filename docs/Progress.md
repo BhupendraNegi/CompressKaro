@@ -300,3 +300,12 @@ Verify gate:
 - [x] `bin/test` green — 52 tests (matchesAccept matrix added)
 - [x] `bin/lint` clean; local AND `PAGES=true` builds verified link-correct
 - [x] e2e error-state + ad-slot specs written — run in CI
+
+---
+
+## Redesign (2026-12-24)
+
+- New visual identity: see [Design-System.md](Design-System.md).
+- Start from a file on the homepage; results can be passed straight to another tool.
+- Compress tools say so when the result isn't smaller. "Try again" and "Change settings" keep files.
+- Removed the ad placeholder and the "zero tracking" claim (the site uses GA4).

@@ -9,17 +9,17 @@ interface Props {
 /** Renders a tool's options schema: slider / number / text / choice pills. */
 export function OptionsPanel({ options, values, onChange }: Props) {
   return (
-    <div className="rounded-[20px] border border-line bg-surface p-[18px] shadow-card">
-      <p className="mb-4 text-[13px] font-semibold tracking-[0.08em] text-mute uppercase">Options</p>
+    <div className="rounded-sheet border border-line bg-surface p-5">
+      <p className="mb-4 text-xl leading-tight font-bold">Options</p>
       <div className="flex flex-col gap-[18px]">
         {options.map((opt) => (
           <div key={opt.key} className="flex flex-col gap-2">
             <div className="flex items-baseline justify-between gap-2.5">
-              <label htmlFor={`opt-${opt.key}`} className="text-sm font-semibold">
+              <label htmlFor={`opt-${opt.key}`} className="text-base font-semibold">
                 {opt.label}
               </label>
               {opt.type === 'slider' && (
-                <span className="text-[13.5px] font-medium text-accent">
+                <span className="font-semibold text-accent">
                   {opt.labels ? opt.labels[Number(values[opt.key]) - opt.min] : `${values[opt.key]}${opt.unit ?? ''}`}
                 </span>
               )}
@@ -46,9 +46,9 @@ export function OptionsPanel({ options, values, onChange }: Props) {
                   value={values[opt.key] ?? ''}
                   placeholder={opt.placeholder}
                   onChange={(e) => onChange(opt.key, e.target.value === '' ? '' : Number(e.target.value))}
-                  className="max-w-[200px] flex-1 rounded-xl border border-line bg-bg px-3.5 py-[11px] text-[15px] text-ink outline-none focus:border-accent"
+                  className="max-w-[200px] flex-1 rounded-sheet border border-line bg-bg px-3.5 py-[11px] text-lg text-ink focus:border-accent"
                 />
-                {opt.unit && <span className="text-sm text-mute">{opt.unit}</span>}
+                {opt.unit && <span className="text-base text-mute">{opt.unit}</span>}
               </div>
             )}
 
@@ -59,7 +59,7 @@ export function OptionsPanel({ options, values, onChange }: Props) {
                 placeholder={opt.placeholder}
                 rows={opt.rows ?? 10}
                 onChange={(e) => onChange(opt.key, e.target.value)}
-                className="w-full resize-y rounded-xl border border-line bg-bg px-3.5 py-[11px] font-mono text-sm leading-relaxed text-ink outline-none focus:border-accent"
+                className="w-full resize-y rounded-sheet border border-line bg-bg px-3.5 py-[11px] text-base leading-relaxed text-ink focus:border-accent"
               />
             )}
 
@@ -70,7 +70,7 @@ export function OptionsPanel({ options, values, onChange }: Props) {
                 value={String(values[opt.key] ?? '')}
                 placeholder={opt.placeholder}
                 onChange={(e) => onChange(opt.key, e.target.value)}
-                className="w-full rounded-xl border border-line bg-bg px-3.5 py-[11px] text-[15px] text-ink outline-none focus:border-accent"
+                className="w-full rounded-sheet border border-line bg-bg px-3.5 py-[11px] text-lg text-ink focus:border-accent"
               />
             )}
 
@@ -85,7 +85,7 @@ export function OptionsPanel({ options, values, onChange }: Props) {
                       role="radio"
                       aria-checked={active}
                       onClick={() => onChange(opt.key, c)}
-                      className={`min-h-[38px] cursor-pointer rounded-full border px-4 py-[9px] text-sm font-medium transition ${
+                      className={`min-h-[38px] cursor-pointer rounded-press border px-4 py-[9px] text-base font-medium transition ${
                         active ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-ink hover:border-accent'
                       }`}
                     >
@@ -96,7 +96,7 @@ export function OptionsPanel({ options, values, onChange }: Props) {
               </div>
             )}
 
-            {opt.hint && <p className="m-0 text-[12.5px] text-mute">{opt.hint}</p>}
+            {opt.hint && <p className="m-0 text-base text-mute">{opt.hint}</p>}
           </div>
         ))}
       </div>

@@ -20,7 +20,7 @@ test('merges two PDFs into one download with all pages', async ({ page }) => {
 
   await expect(page.getByText('2 files')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Merge Karo →' }).click();
+  await page.getByRole('button', { name: 'Merge Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('merged.pdf')).toBeVisible();
 
@@ -41,6 +41,6 @@ test('shows a friendly error for a corrupt PDF', async ({ page }) => {
     { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('this is not a pdf at all') },
     { name: 'also-broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('nope') },
   ]);
-  await page.getByRole('button', { name: 'Merge Karo →' }).click();
+  await page.getByRole('button', { name: 'Merge Karo' }).click();
   await expect(page.getByText('Arre, kuch gadbad ho gayi.')).toBeVisible({ timeout: 15_000 });
 });

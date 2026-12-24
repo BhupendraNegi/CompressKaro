@@ -11,7 +11,7 @@ test('watermark-pdf stamps text across the document', async ({ page }) => {
   await page.goto('/watermark-pdf/');
   await page.locator('input[type="file"]').setInputFiles([{ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdf(2) }]);
   await page.getByLabel('Watermark text').fill('CONFIDENTIAL');
-  await page.getByRole('button', { name: 'Watermark Karo →' }).click();
+  await page.getByRole('button', { name: 'Watermark Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 15_000 });
 
   const downloadPromise = page.waitForEvent('download');
@@ -38,7 +38,7 @@ test('sign-pdf: draw, place by clicking the preview, download', async ({ page })
   await preview.click({ position: { x: 200, y: 400 } });
   await expect(page.getByAltText('Signature placement')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Sign Karo →' }).click();
+  await page.getByRole('button', { name: 'Sign Karo' }).click();
   await expect(page.getByText('Ho gaya!')).toBeVisible({ timeout: 15_000 });
 
   const downloadPromise = page.waitForEvent('download');
