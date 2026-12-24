@@ -46,7 +46,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
         await page.render({ canvas, canvasContext: canvas.getContext('2d')!, viewport }).promise;
         if (!cancelled) setPreview(canvas.toDataURL('image/jpeg', 0.85));
         page.cleanup();
-        await doc.destroy();
+        await doc.loadingTask.destroy();
       } catch {
         if (!cancelled) setPreview('');
       }

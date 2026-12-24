@@ -55,7 +55,7 @@ export function AnnotatePanel({ file, values, onChange }: PanelBaseProps) {
           }
         }
         page.cleanup();
-        await doc.destroy();
+        await doc.loadingTask.destroy();
       } catch {
         if (!cancelled) setPreview('');
       }

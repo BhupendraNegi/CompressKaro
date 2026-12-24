@@ -54,7 +54,7 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
           page.cleanup();
           if (!cancelled) setThumbs([...next]);
         }
-        await doc.destroy();
+        await doc.loadingTask.destroy();
       } catch {
         if (!cancelled) setError('Couldn’t render page previews — you can still type the pages below.');
       }
