@@ -21,8 +21,8 @@ importers:
       '@cantoo/pdf-lib':
         specifier: ^2.2.0
         version: 2.7.1
-      '@fontsource-variable/anek-latin':
-        specifier: ^5.3.1
+      '@fontsource-variable/figtree':
+        specifier: ^5.2.10
         version: 5.3.1
       '@fontsource/instrument-serif':
         specifier: ^5.2.0
@@ -608,8 +608,8 @@ packages:
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@fontsource-variable/anek-latin@5.3.1':
-    resolution: {integrity: sha512-lDmFd9E4p4hd9d7gB/2MTGTHrXElLiT/uJQ/tVaBCGjA7A95l00i3DusqIStikvd+f7+J3cvwIMEwa1JXT51Yw==}
+  '@fontsource-variable/figtree@5.3.1':
+    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
 
   '@fontsource/instrument-serif@5.2.8':
     resolution: {integrity: sha512-s+bkz+syj2rO00Rmq9g0P+PwuLig33DR1xDR8pTWmovH1pUjwnncrFk++q9mmOex8fUQ7oW80gPpPDaw7V1MMw==}
@@ -3706,7 +3706,7 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@fontsource-variable/anek-latin@5.3.1': {}
+  '@fontsource-variable/figtree@5.3.1': {}
 
   '@fontsource/instrument-serif@5.2.8': {}
 

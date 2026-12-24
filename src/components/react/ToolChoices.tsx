@@ -10,16 +10,16 @@ interface Props {
 
 const FIRST = 6;
 
-/** Coloured slips that open a tool with these files already loaded. */
+/** Links that open a tool with these files already loaded. */
 export function ToolChoices({ tools, files }: Props) {
   const [showAll, setShowAll] = useState(false);
   const shown = showAll ? tools : tools.slice(0, FIRST);
 
   return (
     <div>
-      <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+      <ul className="grid grid-cols-2 gap-2">
         {shown.map((t) => (
-          <li key={t.slug} data-sheet={t.category}>
+          <li key={t.slug}>
             <a
               href={`${base}${t.slug}/`}
               onClick={(e) => {
@@ -27,7 +27,7 @@ export function ToolChoices({ tools, files }: Props) {
                 e.preventDefault();
                 void openToolWith(t.slug, files);
               }}
-              className="flex min-h-12 items-center rounded-sheet bg-(--sheet) px-3.5 py-2 text-[17px] leading-tight font-semibold text-ink no-underline hover:bg-ink hover:text-bg"
+              className="flex min-h-12 items-center rounded-control border border-line bg-surface px-3.5 py-2 leading-tight font-medium transition-colors hover:border-accent hover:bg-accent-soft"
             >
               {t.name}
             </a>
@@ -35,7 +35,7 @@ export function ToolChoices({ tools, files }: Props) {
         ))}
       </ul>
       {tools.length > FIRST && !showAll && (
-        <button type="button" onClick={() => setShowAll(true)} className="mt-3 cursor-pointer border-none bg-transparent p-0 py-1 font-semibold text-accent underline underline-offset-4">
+        <button type="button" onClick={() => setShowAll(true)} className="btn-link mt-2">
           Show {tools.length - FIRST} more
         </button>
       )}

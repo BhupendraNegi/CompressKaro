@@ -89,17 +89,17 @@ export function AnnotatePanel({ file, values, onChange }: PanelBaseProps) {
   };
 
   return (
-    <div className="rounded-sheet border border-line bg-surface p-5">
+    <div className="card p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="m-0 text-xl leading-tight font-bold">Draw on the page</p>
+        <p className="t-h3">Draw on the page</p>
         <div className="flex items-center gap-3">
           {inks[String(pageNum)] && (
-            <button type="button" onClick={clearPage} className="cursor-pointer border-none bg-transparent text-base font-semibold text-accent underline underline-offset-4">
+            <button type="button" onClick={clearPage} className="btn-link">
               Clear page
             </button>
           )}
           {pageCount > 1 && (
-            <label className="flex items-center gap-2 text-base text-mute">
+            <label className="flex items-center gap-2 text-mute">
               Page
               <input
                 type="number"
@@ -107,7 +107,7 @@ export function AnnotatePanel({ file, values, onChange }: PanelBaseProps) {
                 max={pageCount}
                 value={pageNum}
                 onChange={(e) => setPageNum(Math.min(pageCount, Math.max(1, Number(e.target.value) || 1)))}
-                className="w-16 rounded-sheet border border-line bg-bg px-2 py-1 text-ink"
+                className="w-16 rounded-control border border-line-strong bg-surface px-2 py-1 text-ink"
               />
               of {pageCount}
             </label>
@@ -115,7 +115,7 @@ export function AnnotatePanel({ file, values, onChange }: PanelBaseProps) {
         </div>
       </div>
       {preview ? (
-        <div className="relative mx-auto max-w-[560px] overflow-hidden rounded-sheet border border-line select-none">
+        <div className="relative mx-auto max-w-[560px] overflow-hidden rounded-control border border-line select-none">
           <img src={preview} alt={`Page ${pageNum} preview`} className="block w-full" draggable={false} />
           <canvas
             ref={inkRef}
@@ -152,9 +152,9 @@ export function AnnotatePanel({ file, values, onChange }: PanelBaseProps) {
           />
         </div>
       ) : (
-        <p className="m-0 py-4 text-center text-base text-mute">Rendering page preview…</p>
+        <p className="py-4 text-center text-mute">Rendering page preview…</p>
       )}
-      <p className="mt-2 mb-0 text-base text-mute">
+      <p className="mt-2 text-sm text-mute">
         Annotated pages: {Object.keys(inks).length ? Object.keys(inks).sort((a, b) => Number(a) - Number(b)).join(', ') : 'none yet'}
       </p>
     </div>

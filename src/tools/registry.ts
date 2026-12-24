@@ -512,30 +512,17 @@ export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug);
 // ── Homepage grid structure (docs/Design-System.md §5) ───────────────────────
 
 const categoryLabels: Record<ToolCategory, string> = {
-  organize: 'Organize',
-  convert: 'Convert',
-  optimize: 'Optimize & secure',
-  annotate: 'Sign & edit',
-  image: 'All image tools',
+  organize: 'Organize PDF',
+  convert: 'Convert PDF',
+  optimize: 'Optimize & secure PDF',
+  annotate: 'Sign & edit PDF',
+  image: 'Image tools',
 };
 
-const byCategory = (cat: ToolCategory) => tools.filter((t) => t.category === cat);
-
-export const homeSections = [
-  {
-    title: 'PDF tools',
-    sub: 'Merge, split, compress, sign. Sab kuch, right in your browser.',
-    groups: (['organize', 'convert', 'optimize', 'annotate'] as ToolCategory[]).map((c) => ({
-      label: categoryLabels[c],
-      tools: byCategory(c),
-    })),
-  },
-  {
-    title: 'Image tools',
-    sub: 'Compress, resize and convert images without uploading them anywhere.',
-    groups: [{ label: categoryLabels.image, tools: byCategory('image') }],
-  },
-];
+export const homeGroups = (['organize', 'optimize', 'convert', 'annotate', 'image'] as ToolCategory[]).map((c) => ({
+  label: categoryLabels[c],
+  tools: tools.filter((t) => t.category === c),
+}));
 
 // ── Footer columns (docs/Tool-Catalog.md reconciliation notes) ───────────────
 

@@ -1,52 +1,43 @@
 @import 'tailwindcss';
 
-/* Design tokens — docs/Design-System.md §3. Theme flips via data-theme on <html>.
-   The world is a neighbourhood photocopy shop: a yellow shop board, carbon-ink
-   indigo, and the coloured sheets of a triplicate form. */
+/* Design tokens — docs/Design-System.md §3. Theme flips via data-theme on <html>. */
 :root {
-  --bg: #f5f5fb;
+  --bg: #f6f8fb;
   --surface: #ffffff;
-  --surface2: #ebebf6;
-  --text: #17154d;
-  --muted: #57557f;
-  --line: #d3d2e6;
-  --accent: #2b27a8;
+  --surface2: #edf0f5;
+  --text: #172033;
+  --muted: #536075;
+  --line: #dde2ea;
+  --line-strong: #7f8a9d;
+  --accent: #1d4fd7;
+  --accent-hover: #173fae;
   --accent-ink: #ffffff;
-  --accent-soft: #e3e2f8;
-  --board: #ffd21f;
-  --board-ink: #17154d;
-  --alert: #ffe1dc;
-  --sheet-organize: #c3e0ff;
-  --sheet-convert: #bdeccb;
-  --sheet-optimize: #ffe88a;
-  --sheet-annotate: #ffc9dc;
-  --sheet-image: #ffd3ad;
+  --accent-soft: #eaf0fe;
+  --success: #15734a;
+  --alert: #fff4e0;
+  --alert-line: #e0b260;
   color-scheme: light;
 }
 
 html[data-theme='dark'] {
-  --bg: #100e36;
-  --surface: #1a184a;
-  --surface2: #25235d;
-  --text: #f1f0ff;
-  --muted: #b1afdb;
-  --line: #3a3778;
-  --accent: #ffd21f;
-  --accent-ink: #17154d;
-  --accent-soft: #35326f;
-  --board: #24216b;
-  --board-ink: #ffd21f;
-  --alert: #5c1f2b;
-  --sheet-organize: #1d4273;
-  --sheet-convert: #17513d;
-  --sheet-optimize: #6b5300;
-  --sheet-annotate: #6b2549;
-  --sheet-image: #6b3a16;
+  --bg: #10151e;
+  --surface: #181f2b;
+  --surface2: #232c3b;
+  --text: #e9edf4;
+  --muted: #a6b0c1;
+  --line: #2f394a;
+  --line-strong: #75829a;
+  --accent: #8cb0ff;
+  --accent-hover: #abc6ff;
+  --accent-ink: #0e1a33;
+  --accent-soft: #212f4d;
+  --success: #6fd3a3;
+  --alert: #3a2f1a;
+  --alert-line: #7d6432;
   color-scheme: dark;
 }
 
-/* Map tokens into Tailwind utilities: bg-bg, bg-surface, text-ink, text-mute,
-   border-line, bg-accent, text-accent-ink, bg-board, rounded-sheet… */
+/* Map tokens into Tailwind utilities: bg-surface, text-ink, text-mute, border-line… */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -54,64 +45,83 @@ html[data-theme='dark'] {
   --color-ink: var(--text);
   --color-mute: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-board: var(--board);
-  --color-board-ink: var(--board-ink);
+  --color-success: var(--success);
   --color-alert: var(--alert);
-  /* Paper is square-cornered; only things you press are rounded. */
-  --radius-sheet: 3px;
-  --radius-press: 10px;
-  --font-sans: 'Anek Latin Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-alert-line: var(--alert-line);
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-small: 4px;
+  --font-sans: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-sign: 'Instrument Serif', Georgia, serif;
 }
 
-/* A tool category's paper colour, set with data-sheet="<category>". */
-[data-sheet='organize'] { --sheet: var(--sheet-organize); }
-[data-sheet='convert'] { --sheet: var(--sheet-convert); }
-[data-sheet='optimize'] { --sheet: var(--sheet-optimize); }
-[data-sheet='annotate'] { --sheet: var(--sheet-annotate); }
-[data-sheet='image'] { --sheet: var(--sheet-image); }
+/* A tool category's colour, for its icon tile only. Set with data-category. */
+[data-category='organize'] { --tint: #e6eefe; --tint-ink: #1d4fd7; }
+[data-category='convert'] { --tint: #e0f4ea; --tint-ink: #15734a; }
+[data-category='optimize'] { --tint: #fdeedb; --tint-ink: #9a4a09; }
+[data-category='annotate'] { --tint: #f0eafd; --tint-ink: #6a3cc0; }
+[data-category='image'] { --tint: #dff3f6; --tint-ink: #0c6a79; }
+[data-theme='dark'] [data-category='organize'] { --tint: #20304f; --tint-ink: #9dbcff; }
+[data-theme='dark'] [data-category='convert'] { --tint: #1a3a2e; --tint-ink: #7fdcae; }
+[data-theme='dark'] [data-category='optimize'] { --tint: #41301d; --tint-ink: #f6bd80; }
+[data-theme='dark'] [data-category='annotate'] { --tint: #322a4d; --tint-ink: #c5aef9; }
+[data-theme='dark'] [data-category='image'] { --tint: #17383f; --tint-ink: #82d6e4; }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
+/* The shared pieces every page is built from — docs/Design-System.md §2 and §4.
+   Text comes in five sizes only: t-h1, t-h2, t-h3, body (16px) and text-sm (14px). */
+@layer components {
+  .wrap { max-width: 1184px; margin-inline: auto; padding-inline: 20px; }
+  @media (width >= 48rem) { .wrap { padding-inline: 32px; } }
 
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-/* On the board the accent can vanish into the background. */
-.on-board :focus-visible {
-  outline-color: var(--board-ink);
-}
+  .t-h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  .t-h2 { font-size: clamp(22px, 2.4vw, 26px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  .t-h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 
-/* Lettering that squeezes — docs/Design-System.md §2. Wide = big, tight = small. */
-.wide { font-stretch: 125%; }
-.tight { font-stretch: 75%; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .icon-tile { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-control); background: var(--tint); color: var(--tint-ink); }
+
+  .step { display: flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 24px; border: 1px solid transparent; border-radius: var(--radius-control); font-size: 16px; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
+  .btn-secondary:hover { background: var(--surface2); }
+  .btn-link { padding: 4px 0; border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
+  .btn-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .field { width: 100%; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font-size: 16px; }
+
+  .dropzone { border: 2px dashed var(--line-strong); border-radius: var(--radius-card); background: var(--surface); transition: background-color 0.15s, border-color 0.15s; }
+  .dropzone[data-over='true'] { border-color: var(--accent); background: var(--accent-soft); }
+}
 
 /* Motion — docs/Design-System.md §7 */
-@keyframes ck-squeeze {
-  from { font-stretch: 125%; }
-  to { font-stretch: 75%; }
-}
-.squeeze {
-  font-stretch: 75%;
-  animation: ck-squeeze 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.45s backwards;
-}
 @keyframes ck-shrink {
   from { width: 100%; }
 }

@@ -38,65 +38,67 @@ const faqJsonLd =
 <BaseLayout title={tool.metaTitle} description={tool.metaDescription}>
   {faqJsonLd && <script type="application/ld+json" set:html={faqJsonLd} slot="head" />}
 
-  <main>
-    <!-- Title on the category's coloured sheet; the tool sits half over it -->
-    <section class="bg-(--sheet)" data-sheet={tool.category}>
-      <div class="mx-auto max-w-[1240px] px-5 pt-8 pb-24 md:px-8 md:pt-12">
-        <h1 class="m-0 text-[clamp(42px,7vw,76px)] leading-[0.92] font-extrabold">{tool.name}</h1>
-        <p class="mt-2 mb-0 text-xl leading-snug font-medium">{tool.desc}. Free, and your file never leaves your device.</p>
-      </div>
-    </section>
+  <main class="wrap pt-6 pb-16">
+    <nav aria-label="Breadcrumb" class="text-sm">
+      <ol class="flex items-center gap-2 text-mute">
+        <li><a href={`${base}#tools`} class="hover:text-accent hover:underline hover:underline-offset-4">All tools</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{tool.name}</li>
+      </ol>
+    </nav>
 
-    <div class="mx-auto -mt-16 max-w-[1240px] px-5 pb-20 md:px-8">
-      {
-        isLive ? (
-          <ToolShell client:load config={tool} tools={links} />
-        ) : (
-          <div class="rounded-sheet border-2 border-dashed border-ink bg-surface px-6 py-14">
-            <p class="m-0 text-[32px] leading-none font-extrabold">Ban raha hai…</p>
-            <p class="mt-3 mb-0 max-w-[50ch] text-mute">We’re still building this tool. Like the others, it will run in your browser.</p>
-            <a href={`${base}#tools`} class="mt-5 inline-block font-semibold text-accent underline underline-offset-4">See the tools that are ready</a>
-          </div>
-        )
-      }
-
-      {
-        tool.steps.length > 0 && (
-          <section class="mt-16">
-            <h2 class="m-0 text-[32px] leading-none font-extrabold">How to use {tool.name}</h2>
-            <ol class="m-0 mt-6 grid list-none gap-x-8 gap-y-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
-              {tool.steps.map((s, i) => (
-                <li class="flex gap-3 border-t-2 border-ink pt-3 lg:block">
-                  <span class="wide block w-7 flex-none text-[28px] leading-none font-extrabold text-accent" aria-hidden="true">{i + 1}</span>
-                  <p class="m-0 lg:mt-2">{s}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )
-      }
-
-      <div class="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,1fr)_320px]">
-        {
-          tool.faqs.length > 0 && (
-            <section>
-              <h2 class="mt-0 mb-5 text-[32px] leading-none font-extrabold">Questions people ask</h2>
-              <Faq faqs={tool.faqs} />
-            </section>
-          )
-        }
-        <nav aria-label="Similar tools">
-          <h2 class="mt-0 mb-5 text-[32px] leading-none font-extrabold">Similar tools</h2>
-          <div class="rounded-sheet bg-(--sheet) py-2" data-sheet={tool.category}>
-            {related.map((t) => (
-              <a href={`${base}${t.slug}/`} class="flex items-center gap-3 px-4 py-2.5 text-lg leading-tight font-semibold text-ink no-underline hover:bg-ink hover:text-bg focus-visible:-outline-offset-3">
-                <Icon name={t.icon} size={22} />
-                {t.name}
-              </a>
-            ))}
-          </div>
-        </nav>
-      </div>
+    <div class="mt-6 mb-8 text-center md:mt-8">
+      <h1 class="t-h1">{tool.name}</h1>
+      <p class="mt-3 text-lg text-mute">{tool.desc}. Free, and your file never leaves your device.</p>
     </div>
+
+    {
+      isLive ? (
+        <ToolShell client:load config={tool} tools={links} />
+      ) : (
+        <div class="card px-6 py-14 text-center">
+          <p class="t-h2">Ban raha hai…</p>
+          <p class="mx-auto mt-2 max-w-[50ch] text-mute">We’re still building this tool. Like the others, it will run in your browser.</p>
+          <a href={`${base}#tools`} class="btn-link mt-5 inline-block">See the tools that are ready</a>
+        </div>
+      )
+    }
+
+    {
+      tool.steps.length > 0 && (
+        <section class="mt-14">
+          <h2 class="t-h2">How to use {tool.name}</h2>
+          <ol class:list={['mt-6 grid gap-x-10 gap-y-5 md:grid-cols-2', tool.steps.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+            {tool.steps.map((s, i) => (
+              <li class="flex gap-4">
+                <span class="step" aria-hidden="true">{i + 1}</span>
+                <p class="pt-1">{s}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      tool.faqs.length > 0 && (
+        <section class="mt-14">
+          <h2 class="t-h2 mb-6">Frequently asked questions</h2>
+          <Faq faqs={tool.faqs} />
+        </section>
+      )
+    }
+
+    <nav aria-label="Similar tools" class="mt-14">
+      <h2 class="t-h2 mb-6">Similar tools</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {related.map((t) => (
+          <a href={`${base}${t.slug}/`} data-category={t.category} class="card flex items-center gap-3.5 p-4 font-semibold transition-colors hover:border-accent hover:bg-accent-soft">
+            <span class="icon-tile"><Icon name={t.icon} size={20} /></span>
+            {t.name}
+          </a>
+        ))}
+      </div>
+    </nav>
   </main>
 </BaseLayout>

@@ -111,8 +111,8 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Signature source */}
-      <div className="rounded-sheet border border-line bg-surface p-5">
-        <p className="mb-3 text-xl leading-tight font-bold">Your signature</p>
+      <div className="card p-5">
+        <p className="t-h3 mb-3">Your signature</p>
         <div className="mb-3 flex gap-2" role="tablist">
           {(['draw', 'type'] as const).map((t) => (
             <button
@@ -121,7 +121,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`cursor-pointer rounded-press border px-4 py-2 text-base font-medium ${tab === t ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-ink'}`}
+              className={`min-h-11 cursor-pointer rounded-control border px-4 font-medium transition-colors ${tab === t ? 'border-accent bg-accent text-accent-ink' : 'border-line-strong bg-surface hover:bg-surface2'}`}
             >
               {t === 'draw' ? 'Draw' : 'Type'}
             </button>
@@ -134,7 +134,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
               width={560}
               height={160}
               aria-label="Signature pad — draw with your mouse or finger"
-              className="block w-full max-w-[560px] touch-none rounded-sheet border border-dashed border-line bg-bg"
+              className="block w-full max-w-[560px] touch-none rounded-control border border-dashed border-line-strong bg-bg"
               onPointerDown={(e) => {
                 drawing.current = true;
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -160,9 +160,9 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
               }}
             />
             <div className="mt-2 flex items-center justify-between">
-              <p className="m-0 text-base text-mute">Sign above with your mouse or finger.</p>
+              <p className="text-sm text-mute">Sign above with your mouse or finger.</p>
               {hasInk && (
-                <button type="button" onClick={clearPad} className="cursor-pointer border-none bg-transparent text-base font-semibold text-accent underline underline-offset-4">
+                <button type="button" onClick={clearPad} className="btn-link">
                   Clear
                 </button>
               )}
@@ -175,17 +175,17 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
             onChange={(e) => emitTypedSig(e.target.value)}
             placeholder="e.g. Priya Sharma"
             aria-label="Type your name to generate a signature"
-            className="w-full rounded-sheet border border-line bg-bg px-3.5 py-[11px] font-sign text-xl italic text-ink focus:border-accent"
+            className="field font-sign text-xl italic"
           />
         )}
       </div>
 
       {/* Placement */}
-      <div className="rounded-sheet border border-line bg-surface p-5">
+      <div className="card p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="m-0 text-xl leading-tight font-bold">Click the page to place it</p>
+          <p className="t-h3">Click the page to place it</p>
           {pageCount > 1 && (
-            <label className="flex items-center gap-2 text-base text-mute">
+            <label className="flex items-center gap-2 text-mute">
               Page
               <input
                 type="number"
@@ -193,7 +193,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
                 max={pageCount}
                 value={pageNum}
                 onChange={(e) => setPageNum(Math.min(pageCount, Math.max(1, Number(e.target.value) || 1)))}
-                className="w-16 rounded-sheet border border-line bg-bg px-2 py-1 text-ink"
+                className="w-16 rounded-control border border-line-strong bg-surface px-2 py-1 text-ink"
               />
               of {pageCount}
             </label>
@@ -202,7 +202,7 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
         {preview ? (
           <div
             ref={previewRef}
-            className="relative mx-auto max-w-[560px] cursor-crosshair overflow-hidden rounded-sheet border border-line select-none"
+            className="relative mx-auto max-w-[560px] cursor-crosshair overflow-hidden rounded-control border border-line select-none"
             onPointerDown={(e) => {
               dragging.current = true;
               place(e);
@@ -232,10 +232,10 @@ export function SignPanel({ file, values, onChange }: PanelBaseProps) {
             )}
           </div>
         ) : (
-          <p className="m-0 py-4 text-center text-base text-mute">Rendering page preview…</p>
+          <p className="py-4 text-center text-mute">Rendering page preview…</p>
         )}
         <div className="mt-3 flex items-center gap-3">
-          <label htmlFor="sig-size" className="text-base font-semibold">
+          <label htmlFor="sig-size" className="font-medium">
             Size
           </label>
           <input

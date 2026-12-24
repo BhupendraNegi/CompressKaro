@@ -1,3 +1,4 @@
+import { FileUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { suggestTools, type ToolLink } from '../../lib/suggest';
 import { formatSize } from '../../lib/files';
@@ -45,9 +46,8 @@ export function HomeDrop({ tools }: { tools: ToolLink[] }) {
 
   return (
     <div
-      className={`flex min-h-[300px] flex-col justify-center rounded-sheet border-2 border-dashed bg-surface p-6 text-ink lg:min-h-[360px] ${
-        dragOver ? 'border-accent bg-accent-soft' : 'border-ink'
-      }`}
+      data-over={dragOver}
+      className={`dropzone flex min-h-[240px] flex-col justify-center p-5 text-left md:p-7 ${files.length ? 'border border-solid border-line' : ''}`}
     >
       <input
         ref={inputRef}
@@ -61,33 +61,32 @@ export function HomeDrop({ tools }: { tools: ToolLink[] }) {
         }}
       />
       {files.length === 0 ? (
-        <div className="text-center">
-          <p className="m-0 text-[34px] leading-none font-extrabold transition-[font-stretch] duration-300" style={{ fontStretch: dragOver ? '75%' : '100%' }}>
-            {copy.homeDropTitle}
-          </p>
-          <p className="mt-2 mb-0 text-lg text-mute">{copy.homeDropHint}</p>
-          <button type="button" onClick={pick} className="mt-6 h-14 cursor-pointer rounded-press border-none bg-accent px-8 text-lg font-bold text-accent-ink hover:underline hover:underline-offset-4">
+        <div className="flex flex-col items-center text-center">
+          <FileUp size={36} strokeWidth={1.6} className="mb-4 text-accent" aria-hidden="true" />
+          <p className="t-h2">{copy.homeDropTitle}</p>
+          <p className="mt-1 text-mute">{copy.homeDropHint}</p>
+          <button type="button" onClick={pick} className="btn btn-primary mt-6">
             {copy.browse}
           </button>
         </div>
       ) : (
         <div aria-live="polite">
           <div className="mb-5 flex items-start justify-between gap-4">
-            <p className="m-0 min-w-0 leading-snug">
-              <span className="block truncate text-xl font-bold">{files.length === 1 ? files[0].name : `${files.length} files`}</span>
-              <span className="text-mute">{formatSize(bytes)}</span>
+            <p className="min-w-0">
+              <span className="block truncate font-semibold">{files.length === 1 ? files[0].name : `${files.length} files`}</span>
+              <span className="text-sm text-mute">{formatSize(bytes)}</span>
             </p>
-            <button type="button" onClick={pick} className="flex-none cursor-pointer border-none bg-transparent p-0 py-0.5 font-semibold text-accent underline underline-offset-4">
+            <button type="button" onClick={pick} className="btn-link flex-none">
               {copy.changeFile}
             </button>
           </div>
           {choices.length ? (
             <>
-              <p className="mt-0 mb-2 text-lg font-semibold">Kya karna hai?</p>
+              <p className="t-h3 mb-3">Kya karna hai?</p>
               <ToolChoices tools={choices} files={files} />
             </>
           ) : (
-            <p className="m-0 rounded-sheet bg-alert p-4">{copy.homeMixed}</p>
+            <p className="rounded-control border border-alert-line bg-alert p-4">{copy.homeMixed}</p>
           )}
         </div>
       )}

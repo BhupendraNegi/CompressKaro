@@ -87,12 +87,12 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
     emit([...next].sort((a, b) => a - b).join(', '));
   };
 
-  if (error) return <p className="m-0 rounded-sheet border border-line bg-surface2 p-3 text-base text-mute">{error}</p>;
-  if (!thumbs.length) return <p className="m-0 py-4 text-center text-base text-mute">Rendering page previews…</p>;
+  if (error) return <p className="card p-5 text-mute">{error}</p>;
+  if (!thumbs.length) return <p className="py-4 text-center text-mute">Rendering page previews…</p>;
 
   return (
-    <div className="rounded-sheet border border-line bg-surface p-5">
-      <p className="mb-3 text-xl leading-tight font-bold">
+    <div className="card p-5">
+      <p className="t-h3 mb-3">
         {mode === 'reorder' ? 'Drag the pages into order' : 'Click the pages you want'}
       </p>
       <ol className="m-0 grid list-none gap-2.5 p-0" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))' }}>
@@ -111,16 +111,16 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
                     move(dragIdx, i);
                     setDragIdx(i);
                   }}
-                  className={`cursor-grab rounded-sheet border p-1.5 text-center transition ${dragIdx === i ? 'border-accent bg-accent-soft' : 'border-line bg-bg'}`}
+                  className={`cursor-grab rounded-control border p-1.5 text-center transition ${dragIdx === i ? 'border-accent bg-accent-soft' : 'border-line bg-bg'}`}
                 >
-                  <img src={t.url} alt={`Page ${t.page}`} className="w-full rounded-sheet border border-line" />
+                  <img src={t.url} alt={`Page ${t.page}`} className="w-full rounded-small border border-line" />
                   <div className="mt-1 flex items-center justify-center gap-1">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-sheet bg-accent text-sm font-bold text-accent-ink">{i + 1}</span>
-                    <span className="text-base text-mute">was p{t.page}</span>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-small bg-accent-soft text-sm font-semibold text-accent">{i + 1}</span>
+                    <span className="text-sm text-mute">was p{t.page}</span>
                   </div>
                   <div className="mt-1 flex justify-center gap-1">
-                    <button type="button" aria-label={`Move page ${t.page} earlier`} onClick={() => move(i, i - 1)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sheet border-none bg-transparent text-mute hover:text-ink">{chevron('14 6 8 12 14 18')}</button>
-                    <button type="button" aria-label={`Move page ${t.page} later`} onClick={() => move(i, i + 1)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sheet border-none bg-transparent text-mute hover:text-ink">{chevron('10 6 16 12 10 18')}</button>
+                    <button type="button" aria-label={`Move page ${t.page} earlier`} onClick={() => move(i, i - 1)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border-none bg-transparent text-mute hover:text-ink">{chevron('14 6 8 12 14 18')}</button>
+                    <button type="button" aria-label={`Move page ${t.page} later`} onClick={() => move(i, i + 1)} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border-none bg-transparent text-mute hover:text-ink">{chevron('10 6 16 12 10 18')}</button>
                   </div>
                 </div>
               ) : (
@@ -129,10 +129,10 @@ export function PdfPagePicker({ file, values, onChange, optionKey, mode }: PageP
                   aria-pressed={selected}
                   aria-label={`Page ${t.page}${selected ? ', selected' : ''}`}
                   onClick={() => toggle(t.page)}
-                  className={`w-full cursor-pointer rounded-sheet border p-1.5 text-center transition ${selected ? 'border-accent bg-accent-soft' : 'border-line bg-bg hover:border-accent'}`}
+                  className={`w-full cursor-pointer rounded-control border p-1.5 text-center transition ${selected ? 'border-accent bg-accent-soft' : 'border-line bg-bg hover:border-accent'}`}
                 >
-                  <img src={t.url} alt="" className="w-full rounded-sheet border border-line" />
-                  <span className={`mt-1 inline-flex h-6 min-w-6 items-center justify-center rounded-sheet px-1 text-sm font-bold ${selected ? 'bg-accent text-accent-ink' : 'bg-surface2 text-mute'}`}>
+                  <img src={t.url} alt="" className="w-full rounded-small border border-line" />
+                  <span className={`mt-1 inline-flex h-6 min-w-6 items-center justify-center rounded-small px-1 text-sm font-semibold ${selected ? 'bg-accent text-accent-ink' : 'bg-surface2 text-mute'}`}>
                     {t.page}
                   </span>
                 </button>
