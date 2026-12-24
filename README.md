@@ -12,7 +12,7 @@ no uploads, no signup. Everything runs in your browser, deployed as a static sit
 
 ```bash
 bin/setup      # one-time: Colima profile + dev image + lockfile
-bin/dev        # dev server → http://localhost:4321 (Ctrl-C tears down)
+bin/dev        # dev server → http://localhost:8000 (Ctrl-C tears down)
 bin/test       # vitest suite
 bin/lint       # eslint + typecheck
 ```

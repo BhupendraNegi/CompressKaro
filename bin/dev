@@ -4,7 +4,7 @@
 # Ensures the Colima profile is up, then runs `astro dev` in Docker with the
 # source bind-mounted for hot reload. Ctrl-C / exit tears the container down.
 #
-# Port: defaults to 4321 (Astro's default), override with `PORT=5000 bin/dev`
+# Port: defaults to 8000, override with `PORT=5000 bin/dev`
 # or `bin/dev 5000`. If the chosen port is busy, the next free port is used.
 set -euo pipefail
 
@@ -38,7 +38,7 @@ if ! colima status "$COLIMA_PROFILE" >/dev/null 2>&1; then
 fi
 
 # ── pick a free host port ────────────────────────────────────────────────────
-PORT="${1:-${PORT:-4321}}"
+PORT="${1:-${PORT:-8000}}"
 port_busy() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
 if port_busy "$PORT"; then
   warn "Port $PORT is in use; searching for a free one…"

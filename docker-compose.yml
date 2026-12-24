@@ -6,7 +6,7 @@ services:
     image: compresskaro-web:latest
     ports:
       # Host port overridable via PORT (see bin/dev free-port selection).
-      - "${PORT:-4321}:4321"
+      - "${PORT:-8000}:8000"
     volumes:
       - .:/app
       # Named volume so pnpm's node_modules (populated at image build) isn't

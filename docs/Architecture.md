@@ -149,16 +149,16 @@ Each script points docker at the `compresskaro` profile's socket via `DOCKER_HOS
 
 ```bash
 bin/setup      # one-time: start Colima profile, build dev image, extract pnpm-lock.yaml
-bin/dev        # dev server → http://localhost:4321 (Ctrl-C tears the container down)
+bin/dev        # dev server → http://localhost:8000 (Ctrl-C tears the container down)
 bin/test       # run the vitest suite (extra args pass through, e.g. bin/test --watch)
 bin/lint       # eslint + tsc --noEmit
 ```
 
-- `bin/dev` picks the next free host port if 4321 is taken (`PORT=5000 bin/dev` or `bin/dev 5000`
+- `bin/dev` picks the next free host port if 8000 is taken (`PORT=5000 bin/dev` or `bin/dev 5000`
   to force one) and installs a cleanup trap so `docker compose down` always runs on exit.
 - `bin/lint` / `bin/test` auto-detect a host `pnpm` (used in CI) and otherwise run in the container.
-- **4321** is Astro's default dev port. The `dev` script binds `--host 0.0.0.0` so the container
-  port is reachable from the host.
+- The dev server uses **8000** (Playwright's preview server stays on 4321). The `dev` script
+  binds `--host 0.0.0.0` so the container port is reachable from the host.
 
 **File watching:** hot reload across the Colima VM mount needs polling — compose sets
 `CHOKIDAR_USEPOLLING=true` (Vite/chokidar). Slightly higher CPU, reliable reload.
@@ -229,7 +229,7 @@ reorder-pages first. Track status in [Progress.md](./Progress.md).
 
 **Phase 0 — Scaffold & infra** — Astro + React + Tailwind + Vitest wired; empty homepage; registry
 `types.ts` seeded; Docker/bin/CI/deploy all functional.
-→ *verify:* `bin/dev` serves a page at `localhost:4321` from the container; `bin/test` green;
+→ *verify:* `bin/dev` serves a page at `localhost:8000` from the container; `bin/test` green;
 `ci.yml` green; Pages deploy publishes the blank page.
 
 **Phase 1 — Design system & homepage** — tokens → Tailwind theme; Instrument Sans/Serif; sticky

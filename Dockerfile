@@ -13,6 +13,6 @@ RUN pnpm install
 
 COPY . .
 
-EXPOSE 4321
+EXPOSE 8000
 
 CMD ["pnpm", "dev"]
