@@ -41,7 +41,7 @@ export async function renderPages(
       onProgress(Math.round((n / doc.numPages) * 100));
     }
   } finally {
-    await doc.destroy();
+    await doc.loadingTask.destroy();
   }
   return pages;
 }
@@ -65,7 +65,7 @@ export async function extractText(data: ArrayBuffer, onProgress: ProgressFn): Pr
       onProgress(Math.round((n / doc.numPages) * 100));
     }
   } finally {
-    await doc.destroy();
+    await doc.loadingTask.destroy();
   }
   return pages;
 }
